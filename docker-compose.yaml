@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  neo4j:
+    image: neo4j:latest
+    ports:
+      - "7474:7474" # Web interface
+      - "7687:7687" # Bolt port for Spring Boot
+    environment:
+      - NEO4J_AUTH=neo4j/password123
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  postgres:
+    image: pgvector/pgvector:pg16 # PostgreSQL packed with Vector capabilities
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=arena_user
+      - POSTGRES_PASSWORD=arena_pass
+      - POSTGRES_DB=mirofish_arena
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
